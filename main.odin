@@ -122,7 +122,7 @@ LoadConfigFile :: proc() {
     for line in strings.split(file_string, "\n") {
 
         if strings.has_prefix(line, "category_directory=") {
-            category_directory = line[len("category_directory="):]
+            category_directory = strings.clone(line[len("category_directory="):])
         }
 
         if strings.has_prefix(line, "graph_width=") {
