@@ -12,11 +12,10 @@ InfoMenu :: proc() {
 
     for {
         fmt.print("\n" +
-            "[1] list all items in a category\n" +
-            "[2] get remaining funds in a category\n" +
-            "[3] create graph of a category's funds\n" +
-            "[4] see all categories auto-add percentage\n" +
-            "[1/2/3/4]: "
+            "[1] show funds in a category\n" +
+            "[2] create graph of a category's funds\n" +
+            "[3] see all categories auto-add percentage\n" +
+            "[1/2/3]: "
         )
 
         // get user's answer
@@ -27,15 +26,12 @@ InfoMenu :: proc() {
 
         // parse user's answer
         if buffer[0] == byte('1') {
-            ListItemsInCategoryMenu()
+            ShowFundsInCategoryMenu()
             break
         } else if buffer[0] == byte('2') {
-            GetSumMenu()
-            break
-        } else if buffer[0] == byte('3') {
             GraphMenu()
             break
-        } else if buffer[0] == byte('4') {
+        } else if buffer[0] == byte('3') {
             PrintExistingCategories(true)
             break
         } else {
@@ -48,7 +44,7 @@ InfoMenu :: proc() {
 
 
 
-ListItemsInCategoryMenu :: proc() {
+ShowFundsInCategoryMenu :: proc() {
     
     selected_category := MakeUserSelectCategory("view items in which category?\ncategory: ", false)
     defer delete(selected_category)
@@ -57,17 +53,8 @@ ListItemsInCategoryMenu :: proc() {
 
     fmt.println()
     ListItems(&category.items, false)
-}
 
-
-
-GetSumMenu :: proc() {
-    
-    selected_category := MakeUserSelectCategory("view remaining funds of which category?\ncategory: ", false)
-    defer delete(selected_category)
-    category := LoadCategory(selected_category)
-    defer delete(category.items)
-
+    fmt.println()
     fmt.println(fmt.tprintf("    remaining sum: %s%.2f%s", GetColor(.CYAN), GetSumOfItemList(&category.items), GetColor(.RESET)))
 }
 
